@@ -40,6 +40,10 @@ def snapshot(repo, revision, dest):
 
 def outcome(log, code):
     count = re.search(r"^Ran (\d+) tests? in ", log, re.MULTILINE)
+    # SQLite can reject INSERT ... RETURNING while Django creates its test DB.
+    startup = 'django.db.utils.OperationalError: near "RETURNING": syntax error'
+    if not count and code == 1 and log.rstrip().endswith(startup):
+        return {"tests": 0, "skipped": 0, "failures": [startup], "phase": "setup"}
     if (
         not count
         or code not in (0, 1)
@@ -54,6 +58,13 @@ def outcome(log, code):
         "tests": int(count[1]),
         "skipped": int(skip[1]) if skip else 0,
         "failures": failures,
+        "errors": sorted(
+            set(
+                re.findall(
+                    r"^django.db.utils.OperationalError: (.+)$", log, re.MULTILINE
+                )
+            )
+        ),
     }
 
 
