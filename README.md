@@ -1,12 +1,20 @@
 # Chesterton
 
-**Which invoice approval rules can a finance team safely stop enforcing?**
+[![Django evidence](https://github.com/SuyashAlphaC/chesterton/actions/workflows/upstream.yml/badge.svg)](https://github.com/SuyashAlphaC/chesterton/actions/workflows/upstream.yml) [![Verify Chesterton](https://github.com/SuyashAlphaC/chesterton/actions/workflows/check.yml/badge.svg)](https://github.com/SuyashAlphaC/chesterton/actions/workflows/check.yml)
 
-Harbor Steel sent 26 duplicate invoices in eight weeks. None reached payment. A dashboard measuring only completed payments would suggest retiring manual review. Replaying the incoming invoices shows that disabling the rule would release 25 duplicates. Another control catches the last one.
+**When can a team safely remove a workaround?** Chesterton connects a rule to the problem it was meant to prevent, then tests what changes if the rule disappears.
 
-Chesterton links a rule to a testable reason, measures it upstream, and compares decisions with the rule on and off. It nominates candidates for an owner to review. All companies, invoices, accounts and time estimates in this demo are synthetic.
+## Real case study · Django and SQLite
 
-![Rule inventory](docs/inventory.png)
+Removing a Django workaround passed 164 aggregation tests on SQLite 3.47.2, with six skipped. On SQLite 3.37.2, the same edit broke [a supported query](https://code.djangoproject.com/ticket/34967). That newer engine never needed the workaround, so the green run told us very little.
+
+The default inventory traces **five real compatibility checks** through Django commits, tickets and pull requests. We ran **12 paired experiments** using three compiled SQLite versions. All three checks still present at the pinned revision had counterexamples. Django’s maintainers had already removed the other two after raising the minimum SQLite version. This study reproduces the rationale behind that decision.
+
+![Django rule inventory with a regression hidden by a newer SQLite engine](docs/django.png)
+
+Select **3.47.2 only** to hide the older engine. Clear it, inspect the failure, then open **Native column removal** to see how a support change can make a real failure irrelevant. The study is read-only and ships with recorded upstream test results.
+
+[Reproduction guide](research/README.md) · [Test results](web/src/evidence/replay.json) · [Source changes](web/src/evidence/history.json) · [Interview notes](docs/field-guide.md)
 
 ## Run locally
 
@@ -26,16 +34,26 @@ uv sync --frozen --python 3.12
 uv run uvicorn app.main:app --port 8741
 ```
 
-## Demo in 90 seconds
+## Invoice sandbox · synthetic workflow
 
-1. Open **Harbor Steel**. Compare 26 incoming hits with zero paid hits. Select **Inspect invoices → Unsafe** to see the 25 changed decisions.
+**Which invoice approval rules can a finance team safely stop enforcing?**
+
+Harbor Steel sent 26 duplicate invoices in eight weeks. None reached payment. A dashboard measuring only completed payments would suggest retiring manual review. Replaying the incoming invoices shows that disabling the rule would release 25 duplicates. Another control catches the last one.
+
+Chesterton links a rule to a testable reason, measures it upstream, and compares decisions with the rule on and off. It nominates candidates for an owner to review. All companies, invoices, accounts and time estimates in this demo are synthetic.
+
+![Rule inventory](docs/inventory.png)
+
+### Demo in 90 seconds
+
+1. Choose **Invoice sandbox** and open **Harbor Steel**. Compare 26 incoming hits with zero paid hits. Select **Inspect invoices → Unsafe** to see the 25 changed decisions.
 2. In **Shadow replay**, choose **Vale Packaging** and filter **Unsafe**. The currency mismatch disappeared, yet two invalid delivery receipts would slip through. The rule stays.
-3. Open **Northstar Supply** in **Rule inventory**. Inspect the original Python call, machine check, vendor change, and 22 pre-change hits. Review 802 incoming invoices after the change and 758 avoidable manual reviews. Consider whether submissions fail in batches.
+3. Open **Northstar Supply** in **Invoice sandbox**. Inspect the original Python call, machine check, vendor change, and 22 pre-change hits. Review 802 incoming invoices after the change and 758 avoidable manual reviews. Consider whether submissions fail in batches.
 4. Select **Approve retirement**, then use Maya Chen’s displayed demo PIN. Open the rule to roll back, or choose **Inject failure** to simulate a recurrence. The monitor restores review and writes the evidence to **Audit log**. Clearing the test event requires fresh approval to retire again.
 
 [Replay walkthrough](docs/Chesterton.mp4) · [Interview notes](docs/field-guide.md) · [Reproducible benchmark](docs/benchmark.json)
 
-## Results and a failure case
+### Invoice results and a failure case
 
 The fixed seed includes 15,171 observed post-change invoices across 20 rules. Five rules qualify for review, nine still have upstream hits, four lack enough evidence and two are blocked by other findings. The five candidates account for **38.0 modeled hours/week**, rounded from the sum of reviews that actually change multiplied by handling minutes divided by eight weeks. No realized savings are claimed.
 
@@ -49,7 +67,7 @@ These are regression fixtures with planted labels. The 30-seed sweep changes tra
 
 **What breaks the model?** A separate simulation gives an entire day a 1/28 chance of failing. With 56 days of history, even an active defect may never appear. Treating individual invoices as independent incorrectly nominated the rule in 20 of 200 trials. Using days as the unit nominated zero because 56 independent days cannot satisfy a 1% threshold. That conservative approach also rules out genuinely clean vendors in this short window. The two modes estimate different event probabilities.
 
-## How it works
+### How the invoice workflow works
 
 - [Discovery](app/discovery.py) reads literal Python calls via AST, controlled ticket and chat templates, and repeated overrides from CSV. The [reviewed registry](fixtures/controls.json) binds each vendor and signal to a stable ID, owner, estimated handling minutes and change. Ambiguous or missing registered matches stop startup. Unrecognized text receives no automatic authority.
 - [Evidence](app/evidence.py) evaluates six typed predicates on raw intake. Duplicate detection retains normalized invoice numbers across the migration boundary. Ledger totals cover every day in a four-week positive-control period and eight-week observation period. Each invoice has an adjudication, separate from its paid flag. Missing outcomes or ledger gaps prevent a nomination.
@@ -71,7 +89,7 @@ Use the example as a schema. Replace the rows with a **redacted**, single-vendor
 
 ```sh
 uv run pytest -q
-uv run ruff check app tests
+uv run ruff check app research tests
 uv run python -m app.benchmark
 uv run playwright install chromium
 uv run python tests/browser.py
