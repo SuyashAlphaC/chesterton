@@ -1,0 +1,300 @@
+[
+  {
+    "revision": "0c487aa3a7b2417481bf48c1e5355c855873e210",
+    "path": "django/db/backends/sqlite3/features.py",
+    "line": 30,
+    "expression": "Database.sqlite_version_info >= (3, 35, 5)",
+    "modern": true,
+    "threshold": [
+      3,
+      35,
+      5
+    ],
+    "floor": [
+      3,
+      31
+    ],
+    "suite": "schema.tests.SchemaTests.test_remove_field schema.tests.SchemaTests.test_remove_indexed_field",
+    "runs": [
+      {
+        "engine": "3.31.1",
+        "baseline": {
+          "tests": 2,
+          "skipped": 0,
+          "failures": [],
+          "errors": []
+        },
+        "removal": {
+          "tests": 2,
+          "skipped": 0,
+          "failures": [
+            "test_remove_field"
+          ],
+          "errors": [
+            "near \"DROP\": syntax error"
+          ]
+        }
+      },
+      {
+        "engine": "3.37.2",
+        "baseline": {
+          "tests": 2,
+          "skipped": 0,
+          "failures": [],
+          "errors": []
+        },
+        "removal": {
+          "tests": 2,
+          "skipped": 0,
+          "failures": [],
+          "errors": []
+        }
+      },
+      {
+        "engine": "3.47.2",
+        "baseline": {
+          "tests": 2,
+          "skipped": 0,
+          "failures": [],
+          "errors": []
+        },
+        "removal": {
+          "tests": 2,
+          "skipped": 0,
+          "failures": [],
+          "errors": []
+        }
+      }
+    ]
+  },
+  {
+    "revision": "0c487aa3a7b2417481bf48c1e5355c855873e210",
+    "path": "django/db/backends/sqlite3/features.py",
+    "line": 169,
+    "expression": "Database.sqlite_version_info >= (3, 35)",
+    "modern": true,
+    "threshold": [
+      3,
+      35
+    ],
+    "floor": [
+      3,
+      31
+    ],
+    "suite": "queries.test_db_returning bulk_create",
+    "runs": [
+      {
+        "engine": "3.31.1",
+        "baseline": {
+          "tests": 63,
+          "skipped": 17,
+          "failures": [],
+          "errors": []
+        },
+        "removal": {
+          "tests": 0,
+          "skipped": 0,
+          "failures": [
+            "django.db.utils.OperationalError: near \"RETURNING\": syntax error"
+          ],
+          "phase": "setup"
+        }
+      },
+      {
+        "engine": "3.37.2",
+        "baseline": {
+          "tests": 63,
+          "skipped": 7,
+          "failures": [],
+          "errors": []
+        },
+        "removal": {
+          "tests": 63,
+          "skipped": 7,
+          "failures": [],
+          "errors": []
+        }
+      },
+      {
+        "engine": "3.47.2",
+        "baseline": {
+          "tests": 63,
+          "skipped": 7,
+          "failures": [],
+          "errors": []
+        },
+        "removal": {
+          "tests": 63,
+          "skipped": 7,
+          "failures": [],
+          "errors": []
+        }
+      }
+    ]
+  },
+  {
+    "revision": "bb4be85f88aa6535bcebf2cf2f7ea5661d8b45b5",
+    "path": "django/db/backends/sqlite3/operations.py",
+    "line": 410,
+    "expression": "Database.sqlite_version_info < (3, 39)",
+    "modern": false,
+    "threshold": [
+      3,
+      39
+    ],
+    "floor": [
+      3,
+      37
+    ],
+    "suite": "aggregation",
+    "runs": [
+      {
+        "engine": "3.37.2",
+        "baseline": {
+          "tests": 170,
+          "skipped": 10,
+          "failures": [],
+          "errors": []
+        },
+        "removal": {
+          "tests": 170,
+          "skipped": 10,
+          "failures": [
+            "test_having_with_no_group_by"
+          ],
+          "errors": [
+            "a GROUP BY clause is required before HAVING"
+          ]
+        }
+      },
+      {
+        "engine": "3.47.2",
+        "baseline": {
+          "tests": 170,
+          "skipped": 6,
+          "failures": [],
+          "errors": []
+        },
+        "removal": {
+          "tests": 170,
+          "skipped": 6,
+          "failures": [],
+          "errors": []
+        }
+      }
+    ]
+  },
+  {
+    "revision": "bb4be85f88aa6535bcebf2cf2f7ea5661d8b45b5",
+    "path": "django/db/backends/sqlite3/features.py",
+    "line": 36,
+    "expression": "Database.sqlite_version_info >= (3, 44, 0)",
+    "modern": true,
+    "threshold": [
+      3,
+      44,
+      0
+    ],
+    "floor": [
+      3,
+      37
+    ],
+    "suite": "aggregation",
+    "runs": [
+      {
+        "engine": "3.37.2",
+        "baseline": {
+          "tests": 170,
+          "skipped": 10,
+          "failures": [],
+          "errors": []
+        },
+        "removal": {
+          "tests": 170,
+          "skipped": 6,
+          "failures": [
+            "test_order_by_in_subquery",
+            "test_string_agg_empty_string_value",
+            "test_string_agg_filter_outerref",
+            "test_string_agg_jsonfield_order_by",
+            "test_string_agg_order_by",
+            "test_string_agg_order_by",
+            "test_string_agg_order_by",
+            "test_string_agg_order_by",
+            "test_string_agg_order_by",
+            "test_string_agg_order_by",
+            "test_string_agg_order_by"
+          ],
+          "errors": [
+            "near \"ORDER\": syntax error"
+          ]
+        }
+      },
+      {
+        "engine": "3.47.2",
+        "baseline": {
+          "tests": 170,
+          "skipped": 6,
+          "failures": [],
+          "errors": []
+        },
+        "removal": {
+          "tests": 170,
+          "skipped": 6,
+          "failures": [],
+          "errors": []
+        }
+      }
+    ]
+  },
+  {
+    "revision": "bb4be85f88aa6535bcebf2cf2f7ea5661d8b45b5",
+    "path": "django/db/backends/sqlite3/features.py",
+    "line": 130,
+    "expression": "Database.sqlite_version_info < (3, 47)",
+    "modern": false,
+    "threshold": [
+      3,
+      47
+    ],
+    "floor": [
+      3,
+      37
+    ],
+    "suite": "model_fields.test_jsonfield.TestQuerying.test_lookups_special_chars_double_quotes",
+    "runs": [
+      {
+        "engine": "3.37.2",
+        "baseline": {
+          "tests": 1,
+          "skipped": 1,
+          "failures": [],
+          "errors": []
+        },
+        "removal": {
+          "tests": 1,
+          "skipped": 0,
+          "failures": [
+            "test_lookups_special_chars_double_quotes"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "engine": "3.47.2",
+        "baseline": {
+          "tests": 1,
+          "skipped": 0,
+          "failures": [],
+          "errors": []
+        },
+        "removal": {
+          "tests": 1,
+          "skipped": 0,
+          "failures": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+]
