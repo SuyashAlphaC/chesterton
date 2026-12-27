@@ -1,0 +1,91 @@
+[
+  {
+    "commit": "3702819227fd0cdd9b581cd99e11d1561d51cbeb",
+    "ticket": 32502,
+    "pull": 15417,
+    "merged": true,
+    "date": "2022-02-11",
+    "changes": [
+      {
+        "kind": "added",
+        "expression": "Database.sqlite_version_info >= (3, 35, 5)",
+        "path": "django/db/backends/sqlite3/features.py"
+      }
+    ]
+  },
+  {
+    "commit": "98abc0c90e0eb7fe3a71cfa360962cf59605f1d3",
+    "ticket": 32501,
+    "pull": 14227,
+    "merged": false,
+    "date": "2021-04-07",
+    "changes": [
+      {
+        "kind": "added",
+        "expression": "Database.sqlite_version_info >= (3, 35)",
+        "path": "django/db/backends/sqlite3/features.py"
+      }
+    ]
+  },
+  {
+    "commit": "b863c5ffde0bafa5eaa9f262103eaeb71877787c",
+    "ticket": 34967,
+    "pull": 17468,
+    "merged": true,
+    "date": "2023-11-13",
+    "changes": [
+      {
+        "kind": "added",
+        "expression": "Database.sqlite_version_info < (3, 39)",
+        "path": "django/db/backends/sqlite3/operations.py"
+      }
+    ]
+  },
+  {
+    "commit": "4b977a5d7283e7ca51288cc0ed0860e0004653ca",
+    "ticket": 35444,
+    "pull": 18361,
+    "merged": true,
+    "date": "2025-03-03",
+    "changes": [
+      {
+        "kind": "added",
+        "expression": "Database.sqlite_version_info >= (3, 44, 0)",
+        "path": "django/db/backends/sqlite3/features.py"
+      }
+    ]
+  },
+  {
+    "commit": "47eafd139bf5ffafd41cdde40e6645165c92e297",
+    "ticket": 35842,
+    "pull": 18900,
+    "merged": true,
+    "date": "2024-12-16",
+    "changes": [
+      {
+        "kind": "added",
+        "expression": "Database.sqlite_version_info < (3, 47)",
+        "path": "django/db/backends/sqlite3/features.py"
+      }
+    ]
+  },
+  {
+    "commit": "d506e4a52847ed4fb80754175d76b6b83ff90929",
+    "ticket": 36671,
+    "pull": 19972,
+    "merged": true,
+    "date": "2025-10-18",
+    "changes": [
+      {
+        "kind": "removed",
+        "expression": "Database.sqlite_version_info >= (3, 35, 5)",
+        "path": "django/db/backends/sqlite3/features.py"
+      },
+      {
+        "kind": "removed",
+        "expression": "Database.sqlite_version_info >= (3, 35)",
+        "path": "django/db/backends/sqlite3/features.py"
+      }
+    ]
+  }
+]
