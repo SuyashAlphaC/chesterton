@@ -1,0 +1,32 @@
+name: Reproduce Django evidence
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/upstream.yml"
+      - "app/guards.py"
+      - "research/**"
+      - "web/src/evidence/**"
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.22"
+      - name: Build three SQLite libraries and fetch pinned Django sources
+        run: ./research/bootstrap.sh "$RUNNER_TEMP/lab"
+      - name: Repeat the 12 paired experiments
+        run: |
+          /usr/bin/python3 -m research.replay "$RUNNER_TEMP/lab" > observed.json
+          diff -u web/src/evidence/replay.json observed.json
+      - name: Check the source history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          /usr/bin/python3 -m research.history > history.json
+          diff -u web/src/evidence/history.json history.json

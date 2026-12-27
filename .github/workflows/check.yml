@@ -11,7 +11,7 @@ jobs:
         with:
           version: "0.9.22"
       - run: uv sync --python 3.12 --frozen
-      - run: uv run ruff check app tests && uv run pytest -q
+      - run: uv run ruff check app research tests && uv run pytest -q
       - run: uv run python -m app.benchmark | diff -u docs/benchmark.json -
       - run: docker compose up --build --wait
       - run: uv run playwright install --with-deps chromium
