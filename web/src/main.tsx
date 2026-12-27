@@ -33,6 +33,7 @@ import {
 import "@fontsource-variable/inter";
 import "@fontsource-variable/newsreader";
 import "./style.css";
+import Study from "./Study";
 import {
   api,
   bound,
@@ -57,7 +58,12 @@ const sources: Record<string, typeof Code2> = {
   Chat: MessageSquare,
   Override: UserRoundCheck,
 };
-const pages = ["Rule inventory", "Shadow replay", "Audit log"];
+const pages = [
+  "Invoice sandbox",
+  "Shadow replay",
+  "Audit log",
+  "Rule inventory",
+];
 function Status({ value }: { value: string }) {
   return (
     <span className={"status " + value}>
@@ -711,7 +717,7 @@ function Replay({
 }
 function App() {
   const [data, setData] = useState<Inventory>(),
-    [page, setPage] = useState(0),
+    [page, setPage] = useState(3),
     [detail, setDetail] = useState(""),
     [replay, setReplay] = useState("AP-001"),
     [help, setHelp] = useState(false),
@@ -723,8 +729,8 @@ function App() {
     setErr("");
   }
   useEffect(() => {
-    reload().catch((e) => setErr(String(e)));
-  }, []);
+    if (page !== 3) reload().catch((e) => setErr(String(e)));
+  }, [page]);
   useEffect(() => {
     if (notice) {
       const timer = setTimeout(() => setNotice(""), 3600);
@@ -780,8 +786,9 @@ function App() {
             Chesterton
           </div>
           <nav>
-            {pages.map((name, i) => {
-              const Icon = [Layers, FlaskConical, History][i];
+            {[3, 0, 1, 2].map((i) => {
+              const name = pages[i];
+              const Icon = [BookOpen, FlaskConical, History, Layers][i];
               return (
                 <button
                   key={name}
@@ -797,7 +804,7 @@ function App() {
           <div className="right">
             <span className="demo">
               <i />
-              Sandbox
+              {page === 3 ? "Upstream study" : "Synthetic data"}
             </span>
             <button
               aria-label="How it works"
@@ -806,101 +813,107 @@ function App() {
             >
               <CircleHelp />
             </button>
-            <span className="profile" title="Accounts payable sandbox">
-              AP
-            </span>
           </div>
         </div>
       </header>
       <main className="wrap">
-        <div className="heading">
-          <div>
-            <div className="kicker">
-              <BookOpen />
-              Invoice approval
-            </div>
-            <h1>{pages[page]}</h1>
-          </div>
-          {data && page === 0 && (
-            <div className="inline">
-              <button
-                onClick={() =>
-                  download("chesterton-evidence", {
-                    rules: data.rules,
-                    events: data.events,
-                  })
-                }
-              >
-                <Download />
-                Export
-              </button>
-              <button
-                className="primary"
-                onClick={() => {
-                  setReplay(
-                    data.rules.find((r) => r.status === "Candidate")?.id ||
-                      "AP-001",
-                  );
-                  go(1);
-                }}
-              >
-                <Play />
-                Run shadow replay
-              </button>
-            </div>
-          )}
-          {data && page === 2 && (
-            <button onClick={() => download("chesterton-audit", data.events)}>
-              <Download />
-              Export log
-            </button>
-          )}
-        </div>
-        {err && (
-          <p role="alert">
-            {err} <button onClick={() => location.reload()}>Retry</button>
-          </p>
-        )}
-        {!err && !data && <p>Checking upstream evidence…</p>}
-        {data && page === 0 && <List rules={data.rules} open={setDetail} />}
-        {data && page === 1 && (
-          <Replay
-            rules={data.rules}
-            id={replay}
-            select={setReplay}
-            open={setDetail}
-          />
-        )}
-        {data && page === 2 && (
-          <section>
-            {!data.events.length ? (
-              <div className="empty box">
-                <History />
-                <h3>No policy changes yet</h3>
-                <p>
-                  Retire a candidate or inject a test event to begin the log.
-                </p>
-                <button onClick={() => go(0)}>Browse rules</button>
+        {page === 3 ? (
+          <Study />
+        ) : (
+          <>
+            <div className="heading">
+              <div>
+                <div className="kicker">
+                  <BookOpen />
+                  Invoice approval
+                </div>
+                <h1>{pages[page]}</h1>
               </div>
-            ) : (
-              data.events.map((e) => (
-                <details className="box log" key={e.rule + e.version}>
-                  <summary>
-                    {e.rule} · {actions[e.action]} · {e.actor}{" "}
-                    <small>{new Date(e.at).toLocaleString()}</small>
-                  </summary>
-                  <p>
-                    {e.evidence.hits} upstream hits · {e.evidence.unsafe} unsafe
-                    approvals · Version {e.version}
-                  </p>
-                  <code>{e.snapshot}</code>
-                  <button onClick={() => setDetail(e.rule)}>
-                    Current evidence
+              {data && page === 0 && (
+                <div className="inline">
+                  <button
+                    onClick={() =>
+                      download("chesterton-evidence", {
+                        rules: data.rules,
+                        events: data.events,
+                      })
+                    }
+                  >
+                    <Download />
+                    Export
                   </button>
-                </details>
-              ))
+                  <button
+                    className="primary"
+                    onClick={() => {
+                      setReplay(
+                        data.rules.find((r) => r.status === "Candidate")?.id ||
+                          "AP-001",
+                      );
+                      go(1);
+                    }}
+                  >
+                    <Play />
+                    Run shadow replay
+                  </button>
+                </div>
+              )}
+              {data && page === 2 && (
+                <button
+                  onClick={() => download("chesterton-audit", data.events)}
+                >
+                  <Download />
+                  Export log
+                </button>
+              )}
+            </div>
+            {err && (
+              <p role="alert">
+                {err} <button onClick={() => location.reload()}>Retry</button>
+              </p>
             )}
-          </section>
+            {!err && !data && <p>Checking upstream evidence…</p>}
+            {data && page === 0 && <List rules={data.rules} open={setDetail} />}
+            {data && page === 1 && (
+              <Replay
+                rules={data.rules}
+                id={replay}
+                select={setReplay}
+                open={setDetail}
+              />
+            )}
+            {data && page === 2 && (
+              <section>
+                {!data.events.length ? (
+                  <div className="empty box">
+                    <History />
+                    <h3>No policy changes yet</h3>
+                    <p>
+                      Retire a candidate or inject a test event to begin the
+                      log.
+                    </p>
+                    <button onClick={() => go(0)}>Browse rules</button>
+                  </div>
+                ) : (
+                  data.events.map((e) => (
+                    <details className="box log" key={e.rule + e.version}>
+                      <summary>
+                        {e.rule} · {actions[e.action]} · {e.actor}{" "}
+                        <small>{new Date(e.at).toLocaleString()}</small>
+                      </summary>
+                      <p>
+                        {e.evidence.hits} upstream hits · {e.evidence.unsafe}{" "}
+                        unsafe approvals · Version {e.version}
+                      </p>
+                      <code>{e.snapshot}</code>
+                      <button onClick={() => setDetail(e.rule)}>
+                        Current evidence
+                      </button>
+                    </details>
+                  ))
+                )}
+              </section>
+            )}
+          </>
         )}
       </main>
       {selected && data && (
@@ -925,30 +938,55 @@ function App() {
       {help && (
         <Modal small close={() => setHelp(false)}>
           <h2>How Chesterton works</h2>
-          <p>
-            This sandbox contains 20 synthetic invoice rules. Open a row for its
-            source, owner and evidence.
-          </p>
-          <h3>Read the activity bars</h3>
-          <p>
-            Each bar counts incoming matches in one week. The divider marks the
-            vendor change on October 1, 2026. Four weeks precede the change and
-            eight follow it. Reviews cannot hide incoming problems.
-          </p>
-          <h3>Review the gates</h3>
-          <p>
-            Any new hit means Keep. A different issue exposed by replay means
-            Blocked. Missing evidence or insufficient volume is Inconclusive.
-          </p>
-          <p>
-            Candidates need prior hits, complete data, no unsafe approvals and a
-            one-sided 95% upper bound below 1%, assuming independent invoices.
-            These model estimates cannot guarantee safety.
-          </p>
-          <p>
-            Time estimates use simulated handling minutes. Demo identities and
-            PINs are public. No real workflows are connected.
-          </p>
+          {page === 3 ? (
+            <>
+              <p>
+                These five rules come from Django’s SQLite backend. Each is
+                linked to a source revision, ticket and pull request.
+              </p>
+              <h3>What did removal change?</h3>
+              <p>
+                Each replay forced one version check to its modern value, then
+                reran the same Django test labels on each SQLite engine. Select
+                “3.47.2 only” to see how testing one recent engine could hide a
+                regression.
+              </p>
+              <p>
+                Keep means a supported engine failed. Retired means Django
+                already removed the check. The study is read-only and shows
+                recorded test runs.
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                This sandbox contains 20 synthetic invoice rules. Open a row for
+                its source, owner and evidence.
+              </p>
+              <h3>Read the activity bars</h3>
+              <p>
+                Each bar counts incoming matches in one week. The divider marks
+                the vendor change on October 1, 2026. Four weeks precede the
+                change and eight follow it. Reviews cannot hide incoming
+                problems.
+              </p>
+              <h3>Review the gates</h3>
+              <p>
+                Any new hit means Keep. A different issue exposed by replay
+                means Blocked. Missing evidence or insufficient volume is
+                Inconclusive.
+              </p>
+              <p>
+                Candidates need prior hits, complete data, no unsafe approvals
+                and a one-sided 95% upper bound below 1%, assuming independent
+                invoices. These model estimates cannot guarantee safety.
+              </p>
+              <p>
+                Time estimates use simulated handling minutes. Demo identities
+                and PINs are public. No real workflows are connected.
+              </p>
+            </>
+          )}
         </Modal>
       )}
     </>
