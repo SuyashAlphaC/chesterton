@@ -1,0 +1,9 @@
+services:
+  chesterton:
+    build: .
+    ports:
+      - "127.0.0.1:8741:8000"
+    volumes:
+      - policy:/data
+volumes:
+  policy:

@@ -1,0 +1,22 @@
+[
+  ["AP-001", "Northstar Supply", "duplicate", "Maya Chen", 4, "New billing system"],
+  ["AP-002", "Atlas Freight", "amount", "Arjun Shah", 6, "Rate sync enabled"],
+  ["AP-003", "Beacon Labs", "po", "Elena Park", 3, "Purchase order portal launched"],
+  ["AP-004", "Cedar Works", "bank", "Sam Rivera", 7, "Supplier records consolidated"],
+  ["AP-005", "Juniper Foods", "tax", "Maya Chen", 5, "Tax engine replaced"],
+  ["AP-006", "Harbor Steel", "duplicate", "Arjun Shah", 5, "Retry queue migration"],
+  ["AP-007", "Lumen Electric", "currency", "Elena Park", 3, "Currency mapping updated"],
+  ["AP-008", "Apex Logistics", "amount", "Sam Rivera", 6, "ERP upgrade"],
+  ["AP-009", "Fieldstone", "po", "Maya Chen", 4, "Order export patched"],
+  ["AP-010", "Summit Tools", "duplicate", "Elena Park", 2, "Document IDs unified"],
+  ["AP-011", "Pioneer Paper", "tax", "Arjun Shah", 4, "Tax tables updated"],
+  ["AP-012", "Birch Systems", "bank", "Sam Rivera", 5, "Bank verification introduced"],
+  ["AP-013", "Cobalt Telecom", "currency", "Maya Chen", 3, "Currency mapping updated"],
+  ["AP-014", "Eastgate Motors", "duplicate", "Arjun Shah", 5, "Submission portal launched"],
+  ["AP-015", "Maple Goods", "po", "Elena Park", 3, "New receiving process"],
+  ["AP-016", "Redwood Health", "tax", "Sam Rivera", 5, "Tax rounding patched"],
+  ["AP-017", "Solstice Media", "bank", "Maya Chen", 7, "Supplier records migrated"],
+  ["AP-018", "Thistle Textiles", "amount", "Arjun Shah", 6, "Unit conversions patched"],
+  ["AP-019", "Vale Packaging", "currency", "Elena Park", 4, "Foreign exchange feed fixed"],
+  ["AP-020", "Willow Office", "duplicate", "Sam Rivera", 4, "Submission queue rebuilt"]
+]

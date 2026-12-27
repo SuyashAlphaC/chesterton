@@ -1,0 +1,55 @@
+{
+  "demo": {
+    "post_change_invoices": 15171,
+    "results": {
+      "paid_only": {
+        "tp": 5,
+        "fp": 15,
+        "fn": 0,
+        "tn": 0
+      },
+      "raw_zero_only": {
+        "tp": 5,
+        "fp": 6,
+        "fn": 0,
+        "tn": 9
+      },
+      "chesterton": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 15
+      }
+    }
+  },
+  "stress": {
+    "post_change_invoices": 451940,
+    "results": {
+      "paid_only": {
+        "tp": 150,
+        "fp": 450,
+        "fn": 0,
+        "tn": 0
+      },
+      "raw_zero_only": {
+        "tp": 150,
+        "fp": 180,
+        "fn": 0,
+        "tn": 270
+      },
+      "chesterton": {
+        "tp": 150,
+        "fp": 0,
+        "fn": 0,
+        "tn": 450
+      }
+    }
+  },
+  "clustered": {
+    "trials": 200,
+    "false_candidates": {
+      "invoice": 20,
+      "day": 0
+    }
+  }
+}

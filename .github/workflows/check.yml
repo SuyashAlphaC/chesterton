@@ -1,0 +1,20 @@
+name: Verify Chesterton
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.22"
+      - run: uv sync --python 3.12 --frozen
+      - run: uv run ruff check app tests && uv run pytest -q
+      - run: uv run python -m app.benchmark | diff -u docs/benchmark.json -
+      - run: docker compose up --build --wait
+      - run: uv run playwright install --with-deps chromium
+      - run: uv run python tests/browser.py
+      - if: always()
+        run: docker compose down
